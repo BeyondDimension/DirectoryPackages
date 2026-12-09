@@ -2,10 +2,10 @@
 	<!-- NuGet 错误 NU1011 PackageVersion 项不能包含浮动版本。 -->
 	<!-- .NET -->
 	<PropertyGroup>
-		<Version_NET>10.0.15</Version_NET>
-		<Version_NET Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.0</Version_NET>
-		<Version_SL_GITHUB>10.0.400</Version_SL_GITHUB>
-		<Version_SL_GITHUB Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.100-rc.3.26522.148</Version_SL_GITHUB>
+		<Version_NET>10.0.16</Version_NET>
+		<Version_NET Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.1</Version_NET>
+		<Version_SL_GITHUB>10.0.405</Version_SL_GITHUB>
+		<Version_SL_GITHUB Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.101</Version_SL_GITHUB>
 	</PropertyGroup>
 	<!-- BD Common -->
 	<PropertyGroup>
@@ -21,15 +21,15 @@
 		<Version_BDWTTSSDK>1.23.10616.11526</Version_BDWTTSSDK>
 	</PropertyGroup>
 	<PropertyGroup>
-		<Version_BDCommon8_HuaweiCloud_SDK_OBS>8.24.10411.11524</Version_BDCommon8_HuaweiCloud_SDK_OBS>
+		<Version_BDCommon8_HuaweiCloud_SDK_OBS>8.25.10522.11551</Version_BDCommon8_HuaweiCloud_SDK_OBS>
 	</PropertyGroup>
 	<!-- Avalonia -->
 	<PropertyGroup>
-		<Version_Avalonia>12.1.6</Version_Avalonia>
-		<Version_SimdSkia>0.1.4</Version_SimdSkia>
+		<Version_Avalonia>12.2.1</Version_Avalonia>
+		<Version_SimdSkia>0.1.16</Version_SimdSkia>
 	</PropertyGroup>
 	<PropertyGroup>
-		<Version_Avalonia_Xaml_Behaviors>12.1.5</Version_Avalonia_Xaml_Behaviors>
+		<Version_Avalonia_Xaml_Behaviors>12.2.0</Version_Avalonia_Xaml_Behaviors>
 	</PropertyGroup>
 	<PropertyGroup>
 		<Version_Avalonia_Edit>12.0.0</Version_Avalonia_Edit>
@@ -44,7 +44,7 @@
 		<Version_Avalonia_CefNet>105.3.22248.142</Version_Avalonia_CefNet>
 	</PropertyGroup>
 	<PropertyGroup>
-		<Version_Avalonia_LibVLCSharp>3.10.0</Version_Avalonia_LibVLCSharp>
+		<Version_Avalonia_LibVLCSharp>3.10.2</Version_Avalonia_LibVLCSharp>
 	</PropertyGroup>
 	<PropertyGroup>
 		<Version_Avalonia_FluentUI>3.1.0</Version_Avalonia_FluentUI>
@@ -52,12 +52,12 @@
 	<!-- HarfBuzzSharp -->
 	<PropertyGroup>
 		<!-- https://github.com/AvaloniaUI/Avalonia/blob/master/build/HarfBuzzSharp.props -->
-		<Version_HarfBuzzSharp>14.4.0</Version_HarfBuzzSharp>
+		<Version_HarfBuzzSharp>15.0.0.100</Version_HarfBuzzSharp>
 	</PropertyGroup>
 	<!-- SkiaSharp -->
 	<PropertyGroup>
 		<!-- https://github.com/AvaloniaUI/Avalonia/blob/master/build/SkiaSharp.props -->
-		<Version_SkiaSharp>4.155.0</Version_SkiaSharp>
+		<Version_SkiaSharp>4.159.0</Version_SkiaSharp>
 	</PropertyGroup>
 	<!-- AppCenter -->
 	<PropertyGroup>
@@ -155,7 +155,7 @@
 	</ItemGroup>
 	<!-- Azure Blobs -->
 	<ItemGroup>
-		<PackageVersion Include="Azure.Storage.Blobs" Version="12.27.0" />
+		<PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
 	</ItemGroup>
 	<!-- Algorithm -->
 	<ItemGroup>
@@ -184,25 +184,33 @@
 		<PackageVersion Include="Yitter.IdGenerator" Version="1.0.14" />
 	</ItemGroup>
 	<!-- Quartz JobSchedule -->
+	<PropertyGroup>
+		<Version_Quartz_AspNetCore>3.22.13</Version_Quartz_AspNetCore>
+		<Version_Quartz_AspNetCore Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">4.9.2</Version_Quartz_AspNetCore>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="Quartz.AspNetCore" Version="3.15.1" />
+		<PackageVersion Include="Quartz.AspNetCore" Version="$(Version_Quartz_AspNetCore)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="NuGet.Versioning" Version="7.0.1" />
+		<PackageVersion Include="NuGet.Versioning" Version="8.0.1" />
 	</ItemGroup>
 	<!-- Code Style -->
 	<ItemGroup>
 		<PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" />
 	</ItemGroup>
 	<!-- Swagger OpenAPI Documentation -->
+	<PropertyGroup>
+		<Version_Swashbuckle_AspNetCore>10.3.1</Version_Swashbuckle_AspNetCore>
+		<Version_Swashbuckle_AspNetCore Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.1</Version_Swashbuckle_AspNetCore>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="Swashbuckle.AspNetCore" Version="10.1.2" />
+		<PackageVersion Include="Swashbuckle.AspNetCore" Version="$(Version_Swashbuckle_AspNetCore)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Swashbuckle.AspNetCore.Annotations" Version="10.1.2" />
+		<PackageVersion Include="Swashbuckle.AspNetCore.Annotations" Version="$(Version_Swashbuckle_AspNetCore)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Swashbuckle.AspNetCore.Newtonsoft" Version="10.1.2" />
+		<PackageVersion Include="Swashbuckle.AspNetCore.Newtonsoft" Version="$(Version_Swashbuckle_AspNetCore)" />
 	</ItemGroup>
 	<!-- Swagger OpenAPI Documentation AspNetCore 2x Compat -->
 	<ItemGroup>
@@ -225,21 +233,25 @@
 		<PackageVersion Include="NLog.Web.AspNetCore" Version="6.3.0" />
 	</ItemGroup>
 	<!-- EFCore Extensions -->
+	<PropertyGroup>
+		<Version_EFCore_BulkExtensions>10.0.2</Version_EFCore_BulkExtensions>
+		<Version_EFCore_BulkExtensions Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.0</Version_EFCore_BulkExtensions>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="EFCore.BulkExtensions" Version="10.0.0" />
+		<PackageVersion Include="EFCore.BulkExtensions" Version="$(Version_EFCore_BulkExtensions)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="EFCore.BulkExtensions.PostgreSql" Version="10.0.0" />
+		<PackageVersion Include="EFCore.BulkExtensions.PostgreSql" Version="$(Version_EFCore_BulkExtensions)" />
 	</ItemGroup>
 	<!-- AntDesign -->
 	<ItemGroup>
-		<PackageVersion Include="AntDesign" Version="1.5.1" />
+		<PackageVersion Include="AntDesign" Version="1.6.2" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="AntDesign.Charts" Version="0.9.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="AntDesign.ProLayout" Version="1.4.0" />
+		<PackageVersion Include="AntDesign.ProLayout" Version="1.6.2" />
 	</ItemGroup>
 	<!-- Blazor -->
 	<ItemGroup>
@@ -250,7 +262,7 @@
 	</ItemGroup>
 	<!-- UnitTest(MS) -->
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+		<PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
 	</ItemGroup>
 	<!-- UnitTest(NUnit) -->
 	<ItemGroup>
@@ -258,7 +270,7 @@
 	</ItemGroup>
 	<!-- UnitTest(NUnit3TestAdapter) -->
 	<ItemGroup>
-		<PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
+		<PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
 	</ItemGroup>
 	<!-- UnitTest(NUnit Analyzers) -->
 	<ItemGroup>
@@ -266,15 +278,15 @@
 	</ItemGroup>
 	<!-- CSV / Excel -->
 	<ItemGroup>
-		<PackageVersion Include="CsvHelper" Version="33.1.0" />
+		<PackageVersion Include="CsvHelper" Version="34.1.0" />
 	</ItemGroup>
 	<!-- Html Parser(AngleSharp) -->
 	<ItemGroup>
-		<PackageVersion Include="AngleSharp" Version="1.8.6" />
+		<PackageVersion Include="AngleSharp" Version="1.11.1" />
 	</ItemGroup>
 	<!-- Html Parser(HtmlAgilityPack) -->
 	<ItemGroup>
-		<PackageVersion Include="HtmlAgilityPack" Version="1.12.4" />
+		<PackageVersion Include="HtmlAgilityPack" Version="1.13.1" />
 	</ItemGroup>
 	<!-- Serialize MessagePack -->
 	<PropertyGroup>
@@ -283,14 +295,14 @@
 		<Version_MessagePack Condition="'$(MSBuildProjectName)' == 'BD.WTTS.Primitives' Or
 			'$(MSBuildProjectName)' == 'BD.WTTS.MicroServices.Primitives' Or
 			'$(MSBuildProjectName)' == 'BD.SteamClient.Models.Protobuf' Or
-			'$(MSBuildProjectName)' == 'Avalonia.Gif'">2.5.303</Version_MessagePack>
+			'$(MSBuildProjectName)' == 'Avalonia.Gif'">2.5.307</Version_MessagePack>
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageVersion Include="MessagePack" Version="$(Version_MessagePack)" />
 	</ItemGroup>
 	<!-- Serialize MemoryPack -->
 	<ItemGroup>
-		<PackageVersion Include="MemoryPack" Version="1.21.4" />
+		<PackageVersion Include="MemoryPack" Version="1.22.0" />
 	</ItemGroup>
 	<!-- Serialize NJson -->
 	<ItemGroup>
@@ -310,7 +322,7 @@
 	</ItemGroup>
 	<!-- Resilience & Transient Fault Handling -->
 	<ItemGroup>
-		<PackageVersion Include="Polly" Version="8.8.1" />
+		<PackageVersion Include="Polly" Version="8.9.1" />
 	</ItemGroup>
 	<!-- QrCode -->
 	<ItemGroup>
@@ -334,11 +346,11 @@
 	<!-- SQLite PCL RAW -->
 	<ItemGroup>
 		<PackageVersion Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
-		<PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+		<PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
 	</ItemGroup>
 	<!-- DBreeze(key value store embedded) -->
 	<ItemGroup>
-		<PackageVersion Include="DBreeze" Version="1.123.2026.201" />
+		<PackageVersion Include="DBreeze" Version="1.143.2026.1203" />
 	</ItemGroup>
 	<!-- Xamarin -->
 	<ItemGroup>
@@ -362,20 +374,20 @@
 	<!-- ReactiveUI -->
 	<ItemGroup>
 		<PackageVersion Include="DynamicData" Version="9.5.0" />
-		<PackageVersion Include="ReactiveUI" Version="28.0.0" />
-		<PackageVersion Include="ReactiveUI.Reactive" Version="28.0.0" />
+		<PackageVersion Include="ReactiveUI" Version="28.1.0" />
+		<PackageVersion Include="ReactiveUI.Reactive" Version="28.1.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.1.0" />
+		<PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="ReactiveUI.XamForms" Version="19.6.12" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="ReactiveUI.AndroidX" Version="22.3.1" />
+		<PackageVersion Include="ReactiveUI.AndroidX" Version="28.1.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="ReactiveUI.Maui" Version="22.3.1" />
+		<PackageVersion Include="ReactiveUI.Maui" Version="28.1.0" />
 	</ItemGroup>
 	<!-- Pinyin(TinyPinyin.Net) -->
 	<ItemGroup>
@@ -394,34 +406,46 @@
 		<PackageVersion Include="JustArchiNET.Madness" Version="3.17.0" />
 	</ItemGroup>
 	<!-- AspNetCore 7 OpenId/OAuth -->
+	<PropertyGroup>
+		<Version_AspNet_Security_OpenId_Steam>10.0.0</Version_AspNet_Security_OpenId_Steam>
+		<Version_AspNet_Security_OpenId_Steam Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.0</Version_AspNet_Security_OpenId_Steam>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="AspNet.Security.OpenId.Steam" Version="10.0.0" />
+		<PackageVersion Include="AspNet.Security.OpenId.Steam" Version="$(Version_AspNet_Security_OpenId_Steam)" />
+	</ItemGroup>
+	<PropertyGroup>
+		<Version_AspNet_Security_OAuth>10.1.0</Version_AspNet_Security_OAuth>
+		<Version_AspNet_Security_OAuth Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.0</Version_AspNet_Security_OAuth>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageVersion Include="AspNet.Security.OAuth.QQ" Version="$(Version_AspNet_Security_OAuth)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="AspNet.Security.OAuth.QQ" Version="10.0.0" />
-	</ItemGroup>
-	<ItemGroup>
-		<PackageVersion Include="AspNet.Security.OAuth.Apple" Version="10.0.0" />
+		<PackageVersion Include="AspNet.Security.OAuth.Apple" Version="$(Version_AspNet_Security_OAuth)" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="BuknSS.AspNet.Security.OAuth.Alipay" Version="8.2.2-dev" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="AspNet.Security.OAuth.Weixin" Version="10.0.0" />
+		<PackageVersion Include="AspNet.Security.OAuth.Weixin" Version="$(Version_AspNet_Security_OAuth)" />
 	</ItemGroup>
 	<!-- OpenIddict 库提供 OAuth2 和 OpenId 服务授权 -->
+	<PropertyGroup>
+		<Version_OpenIddict>7.6.1</Version_OpenIddict>
+		<Version_OpenIddict Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">7.10.1</Version_OpenIddict>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="OpenIddict.Core" Version="7.2.0" />
+		<PackageVersion Include="OpenIddict.Core" Version="$(Version_OpenIddict)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="OpenIddict.Quartz" Version="7.2.0" />
+		<PackageVersion Include="OpenIddict.Quartz" Version="$(Version_OpenIddict)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="OpenIddict.AspNetCore" Version="7.2.0" />
+		<PackageVersion Include="OpenIddict.AspNetCore" Version="$(Version_OpenIddict)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.2.0" />
-		<PackageVersion Include="OpenIddict.EntityFrameworkCore.Models" Version="7.2.0" />
+		<PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="$(Version_OpenIddict)" />
+		<PackageVersion Include="OpenIddict.EntityFrameworkCore.Models" Version="$(Version_OpenIddict)" />
 	</ItemGroup>
 	<!-- MicrosoftAccount -->
 	<ItemGroup>
@@ -478,16 +502,16 @@
 		<PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="$(Version_NET)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="StackExchange.Redis" Version="2.10.14" />
+		<PackageVersion Include="StackExchange.Redis" Version="3.5.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="StackExchange.Redis.Extensions.AspNetCore" Version="11.0.0" />
+		<PackageVersion Include="StackExchange.Redis.Extensions.AspNetCore" Version="13.0.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="InitQ" Version="1.0.0.19" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="MailKit" Version="4.14.1" />
+		<PackageVersion Include="MailKit" Version="5.0.0" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="Microsoft.Extensions.Primitives" Version="$(Version_NET)" />
@@ -534,15 +558,23 @@
 		<PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(Version_NET)" />
 	</ItemGroup>
 	<!-- EFCore 7.0 PostgreSQL -->
+	<PropertyGroup>
+		<Version_Npgsql_EntityFrameworkCore_PostgreSQL>10.0.4</Version_Npgsql_EntityFrameworkCore_PostgreSQL>
+		<Version_Npgsql_EntityFrameworkCore_PostgreSQL Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.0</Version_Npgsql_EntityFrameworkCore_PostgreSQL>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+		<PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(Version_Npgsql_EntityFrameworkCore_PostgreSQL)" />
 	</ItemGroup>
 	<!-- EFCore Z Plus -->
+	<PropertyGroup>
+		<Version_Z_EntityFrameworkCore>10.106.0</Version_Z_EntityFrameworkCore>
+		<Version_Z_EntityFrameworkCore Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.106.0</Version_Z_EntityFrameworkCore>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="Z.EntityFramework.Plus.EFCore" Version="10.105.2.1" />
+		<PackageVersion Include="Z.EntityFramework.Plus.EFCore" Version="$(Version_Z_EntityFrameworkCore)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Z.EntityFramework.Extensions.EFCore" Version="10.105.2.1" />
+		<PackageVersion Include="Z.EntityFramework.Extensions.EFCore" Version="$(Version_Z_EntityFrameworkCore)" />
 	</ItemGroup>
 	<!-- BCL 7.0 -->
 	<ItemGroup>
@@ -615,8 +647,12 @@
 		<PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="$(Version_NET)" />
 	</ItemGroup>
 	<!-- Edge WebView2 -->
+	<PropertyGroup>
+		<Version_AspNetCore_Components_WebView_WindowsForms>10.0.130</Version_AspNetCore_Components_WebView_WindowsForms>
+		<Version_AspNetCore_Components_WebView_WindowsForms Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">11.0.20</Version_AspNetCore_Components_WebView_WindowsForms>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="$(Version_NET)1" />
+		<PackageVersion Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="$(Version_AspNetCore_Components_WebView_WindowsForms)" />
 	</ItemGroup>
 	<!-- Edge WebView2 NativeAssets -->
 	<ItemGroup>
@@ -639,14 +675,14 @@
 	</ItemGroup>
 	<!-- OCR -->
 	<ItemGroup>
-		<PackageVersion Include="PaddleOCRSharp" Version="6.0.2" />
+		<PackageVersion Include="PaddleOCRSharp" Version="6.2.0" />
 	</ItemGroup>
 	<!-- Puppeteer 库提供高级 API，以使用 DevTools 协议控制基于 Chromium 的浏览器。 -->
 	<ItemGroup>
-		<PackageVersion Include="PuppeteerSharp" Version="20.2.6" />
+		<PackageVersion Include="PuppeteerSharp" Version="26.0.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.Playwright" Version="1.58.0" />
+		<PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
 	</ItemGroup>
 	<!-- WindowsRuntime(NETFX) & PowerShell 5 -->
 	<ItemGroup>
@@ -660,7 +696,7 @@
 	</ItemGroup>
 	<!-- Windows SDK -->
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7463" />
+		<PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
 	</ItemGroup>
 	<!-- AspNetCore 2x Compat -->
 	<ItemGroup>
@@ -719,7 +755,7 @@
 	</ItemGroup>
 	<!-- Compression 7-Zip -->
 	<ItemGroup>
-		<PackageVersion Include="Squid-Box.SevenZipSharp.Lite" Version="1.6.2.24" />
+		<PackageVersion Include="Squid-Box.SevenZipSharp.Lite" Version="1.6.3.25" />
 	</ItemGroup>
 	<!-- Compression 7-Zip NativeAssets -->
 	<ItemGroup>
@@ -731,7 +767,7 @@
 	</ItemGroup>
 	<!-- CommandLine -->
 	<ItemGroup>
-		<PackageVersion Include="System.CommandLine" Version="3.0.0" />
+		<PackageVersion Include="System.CommandLine" Version="3.0.1" />
 		<PackageVersion Include="System.CommandLine.NamingConventionBinder" Version="2.0.0-beta5.25306.1" />
 	</ItemGroup>
 	<!-- Windows TaskScheduler -->
@@ -748,11 +784,11 @@
 	</ItemGroup>
 	<!-- Wechat Api SDK -->
 	<ItemGroup>
-		<PackageVersion Include="SKIT.FlurlHttpClient.Wechat.Api" Version="3.14.0" />
+		<PackageVersion Include="SKIT.FlurlHttpClient.Wechat.Api" Version="4.1.0" />
 	</ItemGroup>
 	<!-- Excel -->
 	<ItemGroup>
-		<PackageVersion Include="NPOI" Version="2.7.5" />
+		<PackageVersion Include="NPOI" Version="2.8.1" />
 	</ItemGroup>
 	<!-- Github API -->
 	<ItemGroup>
@@ -811,6 +847,8 @@
 		<PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
 		<PackageVersion Include="ReactiveUI.Avalonia" Version="12.1.9" />
 		<PackageVersion Include="ReactiveUI.Avalonia.Reactive" Version="12.1.9" />
+		<PackageVersion Include="ReactiveUI.Binding.Avalonia.Reactive" Version="12.2.0" />
+		<PackageVersion Include="ReactiveUI.Primitives.Avalonia.Reactive" Version="10.4.1" />
 		<PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
 		<PackageVersion Include="Avalonia.Controls.ItemsRepeater" Version="12.0.0" />
 		<PackageVersion Include="Avalonia.Native" Version="$(Version_Avalonia)" />
@@ -820,8 +858,8 @@
 		<PackageVersion Include="Avalonia.Controls.ColorPicker" Version="$(Version_Avalonia)" />
 		<PackageVersion Include="SimdSkia" Version="$(Version_SimdSkia)" />
 		<PackageVersion Include="SimdSkia.Avalonia.Desktop" Version="$(Version_SimdSkia)" />
-		<PackageVersion Include="MicroCom.CodeGenerator.MSBuild" Version="0.11.5" />
-		<PackageVersion Include="MicroCom.Runtime" Version="0.11.6" />
+		<PackageVersion Include="MicroCom.CodeGenerator.MSBuild" Version="0.11.7" />
+		<PackageVersion Include="MicroCom.Runtime" Version="0.11.7" />
 	</ItemGroup>
 	<!-- Avalonia Xaml Behaviors -->
 	<ItemGroup>
@@ -852,7 +890,7 @@
 	</ItemGroup>
 	<!-- Avalonia WebView2 -->
 	<ItemGroup>
-		<PackageVersion Include="WebView2.Avalonia" Version="1.0.1518.46-preview.230207.17" />
+		<PackageVersion Include="WebView2.Avalonia" Version="1.0.3240.44-preview.250526.1" />
 	</ItemGroup>
 	<!-- Avalonia Markdown -->
 	<ItemGroup>
@@ -866,23 +904,23 @@
 		<!--<PackageVersion Include="Karamunting.KotlinX.Coroutines.Core" Version="1.4.2" />-->
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.KotlinX.Coroutines.Core" Version="1.10.2.2" />
+		<PackageVersion Include="Xamarin.KotlinX.Coroutines.Core" Version="1.11.0.1" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.KotlinX.Coroutines.Android" Version="1.10.2.2" />
+		<PackageVersion Include="Xamarin.KotlinX.Coroutines.Android" Version="1.11.0.1" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Android.ReactiveX.RxJava3.RxJava" Version="3.1.12.1" />
+		<PackageVersion Include="Xamarin.Android.ReactiveX.RxJava3.RxJava" Version="3.1.12.3" />
 	</ItemGroup>
 	<!-- Xamarin.Android -->
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Build.Download" Version="0.11.4" />
+		<PackageVersion Include="Xamarin.Build.Download" Version="0.11.6" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Google.Dagger" Version="2.57.2.1" />
+		<PackageVersion Include="Xamarin.Google.Dagger" Version="2.60.1" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Google.MLKit.BarcodeScanning" Version="117.3.0.6" />
+		<PackageVersion Include="Xamarin.Google.MLKit.BarcodeScanning" Version="117.3.0.9" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="Plugin.CurrentActivity" Version="2.1.0.4" />
@@ -891,7 +929,7 @@
 		<PackageVersion Include="de.hdodenhof.circleimageview" Version="3.1.0.4" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Square.OkHttp3" Version="5.3.2.1" />
+		<PackageVersion Include="Square.OkHttp3" Version="5.5.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="Square.Picasso" Version="2.71828.0" />
@@ -974,13 +1012,13 @@
 	</ItemGroup>-->
 	<!-- Kotlin Std -->
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Kotlin.StdLib" Version="2.3.0.1" />
+		<PackageVersion Include="Xamarin.Kotlin.StdLib" Version="2.4.21" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Kotlin.StdLib.Jdk8" Version="2.3.0.1" />
+		<PackageVersion Include="Xamarin.Kotlin.StdLib.Jdk8" Version="2.4.21" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Xamarin.Kotlin.StdLib.Jdk7" Version="2.3.0.1" />
+		<PackageVersion Include="Xamarin.Kotlin.StdLib.Jdk7" Version="2.4.21" />
 	</ItemGroup>
 	<!-- Xamarin.iOS -->
 	<ItemGroup>
@@ -991,7 +1029,7 @@
 		<PackageVersion Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.WindowsAppSDK" Version="1.8.260101001" />
+		<PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
 	</ItemGroup>
 	<!-- Yet Another Reverse Proxy -->
 	<ItemGroup>
@@ -1010,7 +1048,7 @@
 	</ItemGroup>
 	<!-- Compat -->
 	<ItemGroup>
-		<PackageVersion Include="IndexRange" Version="1.1.0" />
+		<PackageVersion Include="IndexRange" Version="1.1.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageVersion Include="Microsoft.Win32.Registry" Version="5.0.0" />
@@ -1028,13 +1066,13 @@
 	</ItemGroup>
 	<!-- IdentityModel -->
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.22.0" />
+		<PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.22.0" />
+		<PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.22.0" />
+		<PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
 	</ItemGroup>
 	<!-- SteamKit2 -->
 	<ItemGroup>
@@ -1042,19 +1080,19 @@
 	</ItemGroup>
 	<!-- IPC -->
 	<ItemGroup>
-		<PackageVersion Include="dotnetCampus.Ipc" Version="2.0.0-alpha436" />
+		<PackageVersion Include="dotnetCampus.Ipc" Version="2.0.0-alpha437" />
 	</ItemGroup>
 	<!-- ValveKeyValue -->
 	<ItemGroup>
-		<PackageVersion Include="ValveKeyValue" Version="0.20.0.417" />
+		<PackageVersion Include="ValveKeyValue" Version="0.80.0.542" />
 	</ItemGroup>
 	<!-- Refit: The automatic type-safe REST library for .NET Core, Xamarin and .NET -->
 	<ItemGroup>
-		<PackageVersion Include="Refit" Version="10.0.1" />
+		<PackageVersion Include="Refit" Version="18.1.0" />
 	</ItemGroup>
 	<ItemGroup>
 		<!-- Remove Microsoft.Extensions.Http Usage https://devblogs.microsoft.com/dotnet/performance-improvements-in-dotnet-maui/#remove-microsoft-extensions-http-usage -->
-		<PackageVersion Include="Refit.HttpClientFactory" Version="10.0.1" />
+		<PackageVersion Include="Refit.HttpClientFactory" Version="18.1.0" />
 	</ItemGroup>
 	<!-- Fusillade: An opinionated HTTP library for Mobile Development -->
 	<ItemGroup>
@@ -1062,22 +1100,26 @@
 		<PackageVersion Include="BD.Common.fusillade" Version="5.0.4" />
 	</ItemGroup>
 	<!-- Akavache: An Asynchronous Key-Value Store for Native Applications -->
+	<PropertyGroup>
+		<Version_Akavache>11.5.1</Version_Akavache>
+		<Version_Akavache Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">14.0.0</Version_Akavache>
+	</PropertyGroup>
 	<ItemGroup>
-		<PackageVersion Include="akavache" Version="11.5.1" />
+		<PackageVersion Include="akavache" Version="$(Version_Akavache)" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="akavache.sqlite3" Version="11.5.1" />
+		<PackageVersion Include="akavache.sqlite3" Version="$(Version_Akavache)" />
 	</ItemGroup>
 	<!-- Splat.Drawing: Cross platform drawing -->
 	<ItemGroup>
-		<PackageVersion Include="Splat.Drawing" Version="22.0.1" />
+		<PackageVersion Include="Splat.Drawing" Version="23.0.0" />
 	</ItemGroup>
 	<!-- Microsoft.CodeAnalysis -->
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.6.0" />
+		<PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.6.0" />
+		<PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
 	</ItemGroup>
 	<!-- Humanizer -->
 	<ItemGroup>
@@ -1106,9 +1148,9 @@
 		<PackageVersion Include="CryptSharpStandard" Version="1.0.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.Windows.CsWin32" Version="0.3.269" />
+		<PackageVersion Include="Microsoft.Windows.CsWin32" Version="0.3.371" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="3.0.1" />
+		<PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
 	</ItemGroup>
 </Project>
