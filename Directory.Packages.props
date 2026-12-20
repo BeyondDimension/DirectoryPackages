@@ -25,7 +25,7 @@
 	</PropertyGroup>
 	<!-- Avalonia -->
 	<PropertyGroup>
-		<Version_Avalonia>12.2.1</Version_Avalonia>
+		<Version_Avalonia>12.2.2</Version_Avalonia>
 		<Version_SimdSkia>0.1.16</Version_SimdSkia>
 	</PropertyGroup>
 	<PropertyGroup>
