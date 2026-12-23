@@ -749,7 +749,7 @@
 	</ItemGroup>
 	<!-- Clipboard -->
 	<ItemGroup>
-		<PackageVersion Include="TextCopy" Version="6.2.1" />
+		<PackageVersion Include="TextCopy" Version="8.0.0" />
 	</ItemGroup>
 	<!-- Valve Data File -->
 	<ItemGroup>
