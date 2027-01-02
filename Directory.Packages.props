@@ -720,7 +720,7 @@
 	</ItemGroup>
 	<!-- Windows TaskScheduler -->
 	<ItemGroup>
-		<PackageVersion Include="TaskScheduler" Version="2.12.2" />
+		<PackageVersion Include="TaskScheduler" Version="2.12.3" />
 	</ItemGroup>
 	<!-- Alipay SDK -->
 	<ItemGroup>
